@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WP Monitor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Wärmepumpen-Monitor</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17231f;background:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:#153b35;color:white;padding:22px 18px 20px}
+header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#d4e5df;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:white;border:1px solid #e1e9e4;border-radius:15px;padding:16px;margin:0 0 13px;box-shadow:0 2px 8px #18352a0b}
+h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:#51645b;margin-bottom:5px}
+input{width:100%;border:1px solid #cbd8d0;border-radius:9px;padding:11px;font-size:16px;background:#fff;color:#17231f}
+input:focus{outline:2px solid #79a997;border-color:transparent}
+.field{margin-bottom:11px}.full{grid-column:1/-1}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:650;font-size:14px;background:#176b55;color:white}
+button.secondary{background:#e8f0ec;color:#174d3e}button.danger{background:#f8e9e6;color:#8b2f22}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.metricgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{background:#eff5f1;border-radius:10px;padding:12px}.metric small{display:block;color:#63746c;font-size:11px}.metric strong{font-size:21px;display:block;margin-top:3px}
+.note{font-size:12px;color:#65756d;line-height:1.45}.good{color:#176b55}.warn{color:#94621a}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #e8eee9;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.tablewrap{overflow-x:auto}.reading{padding:10px 0;border-bottom:1px solid #edf1ee;font-size:13px}
+.reading:last-child{border:0}.reading b{display:block}.reading span{color:#64736c}
+footer{text-align:center;color:#718078;font-size:11px;padding:15px}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>Wärmepumpen-Monitor</h1><p>Zählerstände, COP und geschätzte Tageswerte · lokal auf diesem Gerät</p></header>
+<main>
+<section class="card">
+<h2>Neue Ablesung</h2>
+<div class="grid">
+<div class="field"><label for="stamp">Datum und Uhrzeit</label><input id="stamp" type="datetime-local"></div>
+<div class="field"><label for="temp">Außentemperatur (°C)</label><input id="temp" type="number" step="0.1" placeholder="z. B. 4,5"></div>
+<div class="field"><label for="qh">Wärmemenge Heizen (MWh)</label><input id="qh" type="number" step="0.001" min="0"></div>
+<div class="field"><label for="qw">Wärmemenge Warmwasser (MWh)</label><input id="qw" type="number" step="0.001" min="0"></div>
+<div class="field"><label for="eh">Strom Heizen (MWh)</label><input id="eh" type="number" step="0.001" min="0"></div>
+<div class="field"><label for="ew">Strom Warmwasser (MWh)</label><input id="ew" type="number" step="0.001" min="0"></div>
+</div>
+<div class="actions"><button id="save">Ablesung speichern</button><button class="secondary" id="clearform">Felder leeren</button></div>
+<p class="note">Alle vier Energieangaben sind kumulierte Zählerstände in MWh. Trage bei jeder Ablesung die aktuellen Displaywerte ein.</p>
+</section>
+<section class="card">
+<h2>Letztes Messintervall</h2>
+<div class="metricgrid" id="metrics"><div class="metric"><small>Status</small><strong>Warte auf Werte</strong></div></div>
+<p class="note" id="intervalnote">COP = erzeugte Wärmemenge ÷ eingesetzte elektrische Energie. Der Intervall-COP wird aus den Differenzen zweier Ablesungen berechnet.</p>
+</section>
+<section class="card">
+<h2>Schätzung der Tageswerte</h2>
+<div class="grid">
+<div class="field"><label for="base">Heizgrenz-Basis (°C)</label><input id="base" type="number" step="0.5" value="16"></div>
+<div class="field"><label for="sensitivity">COP-Änderung je °C (%)</label><input id="sensitivity" type="number" step="0.1" value="2.5"></div>
+</div>
+<button id="estimate" class="secondary">Tageswerte neu berechnen</button>
+<p class="note warn">Wichtig: Aus zwei kumulierten Zählerständen lassen sich echte Tagesverbräuche nicht rekonstruieren. Die Tageswerte sind ein Modell: Heizwärme wird temperaturgewichtet verteilt, Warmwasser gleichmäßig. Die Stromwerte werden so skaliert, dass die Summe exakt zum gemessenen Intervall passt. Zwischenwerte der Außentemperatur werden linear interpoliert.</p>
+<div class="tablewrap" id="daily"></div>
+</section>
+<section class="card">
+<h2>Gespeicherte Ablesungen</h2>
+<div id="readings"><p class="note">Noch keine Ablesungen vorhanden.</p></div>
+<div class="actions"><button class="secondary" id="export">CSV exportieren</button><button class="secondary" id="importbtn">CSV importieren</button><button class="danger" id="deleteall">Alle Daten löschen</button><input id="file" type="file" accept=".csv,text/csv" hidden></div>
+<p class="note">Die Daten bleiben im lokalen Speicher dieses Browsers. Exportiere regelmäßig eine CSV-Sicherung. Beim Löschen des Website-Datenspeichers können die Einträge verloren gehen.</p>
+</section>
+</main>
+<footer>Wärmepumpen-Monitor · Offline-fähig nach Installation · keine Datenübertragung</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='wp-monitor-v2-data';
+let rows=JSON.parse(localStorage.getItem(KEY)||'[]');
+const fields=['stamp','temp','qh','qw','eh','ew'];
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$('stamp').value=nowLocal();
+function num(v){return Number(v)}
+function fmt(v,n=3){return Number.isFinite(v)?v.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}):'—'}
+function save(){localStorage.setItem(KEY,JSON.stringify(rows));render()}
+function deltas(a,b){return {qh:b.qh-a.qh,qw:b.qw-a.qw,eh:b.eh-a.eh,ew:b.ew-a.ew}}
+function calc(a,b){const d=deltas(a,b);const totalHeat=d.qh+d.qw,totalElec=d.eh+d.ew;return {...d,coph:d.eh>0?d.qh/d.eh:null,copw:d.ew>0?d.qw/d.ew:null,cop:totalElec>0?totalHeat/totalElec:null,days:(new Date(b.stamp)-new Date(a.stamp))/86400000}}
+function render(){
+ rows.sort((a,b)=>a.stamp.localeCompare(b.stamp));
+ const host=$('readings');
+ host.innerHTML=rows.length?rows.map((r,i)=>`<div class="reading"><b>${new Date(r.stamp).toLocaleString('de-DE')} · ${fmt(r.temp,1)} °C</b><span>Heizen ${fmt(r.qh)} · WW ${fmt(r.qw)} · Strom H ${fmt(r.eh)} · Strom WW ${fmt(r.ew)} MWh</span> <button class="danger" style="float:right;padding:6px 9px" data-del="${i}">Löschen</button></div>`).join(''):'<p class="note">Noch keine Ablesungen vorhanden.</p>';
+ host.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{rows.splice(Number(b.dataset.del),1);save()});
+ const m=$('metrics');
+ if(rows.length<2){m.innerHTML='<div class="metric"><small>Status</small><strong>Mind. 2 Ablesungen</strong></div>';return}
+ const a=rows[rows.length-2],b=rows[rows.length-1],c=calc(a,b);
+ if(Object.values(c).slice(0,4).some(v=>v<0)){m.innerHTML='<div class="metric"><small>Fehler</small><strong>Zähler rückläufig</strong></div>';return}
+ const items=[['COP Heizen',c.coph],['COP Warmwasser',c.copw],['COP gesamt',c.cop],['Intervall',c.days]];
+ m.innerHTML=items.map(([k,v])=>`<div class="metric"><small>${k}</small><strong>${v===null?'—':k==='Intervall'?fmt(v,1)+' Tage':fmt(v,2)}</strong></div>`).join('');
+ $('intervalnote').textContent=`Differenz: Heizen ${fmt(c.qh)} MWh Wärme / ${fmt(c.eh)} MWh Strom; Warmwasser ${fmt(c.qw)} MWh Wärme / ${fmt(c.ew)} MWh Strom.`;
+}
+function estimate(){
+ const host=$('daily'); if(rows.length<2){host.innerHTML='<p class="note">Für eine Schätzung werden mindestens zwei Ablesungen benötigt.</p>';return}
+ const a=rows[rows.length-2],b=rows[rows.length-1],c=calc(a,b);
+ if(c.days<=0||[c.qh,c.qw,c.eh,c.ew].some(x=>x<0)){host.innerHTML='<p class="note">Ungültiges Messintervall. Bitte Zählerstände und Zeitpunkte prüfen.</p>';return}
+ const start=new Date(a.stamp),end=new Date(b.stamp),base=num($('base').value)||16,sens=(num($('sensitivity').value)||0)/100;
+ const days=[];let d=new Date(start);d.setHours(0,0,0,0);const last=new Date(end);last.setHours(0,0,0,0);
+ while(d<=last){days.push(new Date(d));d.setDate(d.getDate()+1)}
+ const weights=days.map(day=>{const t0=new Date(day);t0.setHours(0,0,0,0);const t1=new Date(t0);t1.setDate(t1.getDate()+1);const f0=Math.max(0,(start-t0)/(t1-t0)),f1=Math.min(1,(end-t0)/(t1-t0));const mid=(f0+f1)/2;return Math.max(.05,base-(a.temp+(b.temp-a.temp)*mid)+2)*(f1-f0)});
+ const sum=weights.reduce((x,y)=>x+y,0)||1;
+ const avgTemp=(a.temp+b.temp)/2;
+ const heatRows=days.map((day,i)=>{const part=weights[i]/sum;const qh=c.qh*part,qw=c.qw*weights[i]/sum;const fraction=Math.max(.25,1+(avgTemp-(a.temp+(b.temp-a.temp)*(i/(days.length||1))))*sens);return {day,qh,qw,eh:0,ew:0,fraction}});
+ const ehBase=heatRows.map(x=>x.qh/Math.max(1.2,(c.coph||3)*x.fraction));const ewBase=heatRows.map(x=>x.qw/Math.max(1.2,c.copw||2.5));
+ const scaleH=ehBase.reduce((x,y)=>x+y,0)||1,scaleW=ewBase.reduce((x,y)=>x+y,0)||1;
+ heatRows.forEach((x,i)=>{x.eh=c.eh*ehBase[i]/scaleH;x.ew=c.ew*ewBase[i]/scaleW});
+ host.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Tag</th><th>Außen °C*</th><th>Wärme MWh</th><th>Strom MWh</th><th>COP*</th></tr></thead><tbody>${heatRows.map((x,i)=>`<tr><td>${x.day.toLocaleDateString('de-DE')}</td><td>${fmt(a.temp+(b.temp-a.temp)*(i/(heatRows.length||1)),1)}</td><td>${fmt(x.qh+x.qw)}</td><td>${fmt(x.eh+x.ew)}</td><td>${fmt((x.qh+x.qw)/(x.eh+x.ew),2)}</td></tr>`).join('')}</tbody></table></div><p class="note">* Temperatur zwischen den Ablesungen interpoliert; COP modelliert. Summen der Tabelle entsprechen dem Messintervall.</p>`;
+ window.dailyRows=heatRows;
+}
+$('save').onclick=()=>{const r={};for(const f of fields){const v=$(f).value;if(v===''){alert('Bitte alle Felder ausfüllen.');return}r[f]=f==='stamp'?v:num(v)}
+ if(!fields.slice(1).every(f=>Number.isFinite(r[f]))){alert('Bitte gültige Zahlen eintragen.');return}
+ if(rows.some(x=>x.stamp===r.stamp)){if(!confirm('Für diesen Zeitpunkt gibt es bereits eine Ablesung. Trotzdem speichern?'))return}
+ rows.push(r);save();$('stamp').value=nowLocal();alert('Ablesung gespeichert.');};
+$('clearform').onclick=()=>{fields.slice(1).forEach(f=>$(f).value='');$('stamp').value=nowLocal()};
+$('estimate').onclick=estimate;
+$('deleteall').onclick=()=>{if(confirm('Wirklich alle Ablesungen auf diesem Gerät löschen?')){rows=[];save();$('daily').innerHTML=''}};
+function csvEscape(x){return '"'+String(x).replaceAll('"','""')+'"'}
+$('export').onclick=()=>{const head=['stamp','temp_C','heat_MWh','hotwater_MWh','electric_heat_MWh','electric_hotwater_MWh'];const lines=[head.join(';'),...rows.map(r=>[r.stamp,r.temp,r.qh,r.qw,r.eh,r.ew].join(';'))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='waermepumpe_ablesungen.csv';a.click();URL.revokeObjectURL(u)};
+$('importbtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).replace(/^\ufeff/,'').trim().split(/\r?\n/);const parsed=[];for(const line of lines.slice(1)){const p=line.split(';');if(p.length>=6)parsed.push({stamp:p[0],temp:num(p[1]),qh:num(p[2]),qw:num(p[3]),eh:num(p[4]),ew:num(p[5])})}if(parsed.length){rows=parsed;save();alert(parsed.length+' Ablesungen importiert.')}else alert('Keine gültigen Daten gefunden.');e.target.value=''};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
