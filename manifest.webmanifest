@@ -6,7 +6,6 @@
   "display": "standalone",
   "background_color": "#f4f7f5",
   "theme_color": "#126b55",
-  "description": "Lokale Auswertung von Wärmepumpen- und Stromzählerdaten.",
   "icons": [
     {
       "src": "./icons/icon-192.png",

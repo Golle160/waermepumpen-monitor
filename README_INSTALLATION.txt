@@ -1,39 +1,37 @@
-WÄRMEPUMPEN-MONITOR 4.0
-========================
+WÄRMEPUMPEN-MONITOR 4.1 – INSTALLATION UND UPDATE
 
-INSTALLATION / UPDATE
-1. Vor dem Update in Version 3.0 unbedingt CSV exportieren und sicher aufbewahren.
+Inhalt:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icons/icon-192.png
+- icons/icon-512.png
+
+UPDATE ÜBER GITHUB PAGES
+1. Vor dem Update in Version 4.0 unter Datenverwaltung eine vollständige JSON-Sicherung exportieren.
 2. ZIP entpacken.
-3. Dateien und den Ordner icons in das bestehende GitHub-Repository im Branch main hochladen.
-4. index.html, manifest.webmanifest und sw.js ersetzen.
-5. icons/icon-192.png und icons/icon-512.png ersetzen.
-6. Commit changes und auf die Veröffentlichung von GitHub Pages warten.
-7. App über dieselbe GitHub-Pages-Adresse öffnen und neu laden.
+3. Alle enthaltenen Dateien und den Ordner icons in das Stammverzeichnis des bestehenden GitHub-Pages-Repositories hochladen (Ordnerstruktur beibehalten).
+4. Commit/Änderungen speichern und die bisherige App-Adresse erneut öffnen.
+5. Falls die alte Version angezeigt wird: Safari vollständig schließen und die App erneut öffnen; ggf. Website neu laden.
+6. Unter Datenverwaltung kontrollieren, ob Messwerte vorhanden sind. Die IndexedDB-Datenbank und ihre bisherigen Messwerte werden weiterverwendet.
+7. Anschließend eine neue JSON-Sicherung erstellen.
 
-DATENÜBERNAHME
-Beim ersten Start prüft Version 4.0 den bisherigen localStorage-Schlüssel
-wp-monitor-readings-v3 und kopiert vorhandene Messungen in IndexedDB.
-Die alte localStorage-Kopie wird nicht gelöscht.
-Zusätzlich wird dringend empfohlen, vor dem Update eine CSV-Sicherung anzulegen.
-Nach erfolgreicher Migration eine JSON-Sicherung aus Version 4.0 erstellen.
+NEUE FUNKTIONEN 4.1
+- Historische HT-/NT-Tarife mit Name, Gültig-ab/-bis, HT-/NT-Arbeitspreis und optionalem monatlichem Grundpreis.
+- Bei Tarifwechsel innerhalb eines Messintervalls wird der Verbrauch zeitanteilig geschätzt. Solche Kosten sind mit * gekennzeichnet. Für exakte Abrechnung am Tarifwechseltag zusätzlich ablesen.
+- Prognosekurve gestrichelt, Messwerte durchgezogen. Die Prognose ist eine einfache Fortschreibung der letzten bis zu fünf Intervalle und keine sichere Vorhersage.
+- Prognosekontrolle vergleicht gespeicherte COP-Prognosen mit späteren zeitnahen Messintervallen.
+- Lokale automatische Effizienzbewertung ausschließlich für die Wärmepumpe.
 
-NEUE FUNKTIONEN
-- IndexedDB statt localStorage als Hauptspeicher
-- HT (OBIS 1.8.1) und NT (OBIS 1.8.2)
-- Direkte Leistungsaufnahme gesamt / Heizen / Warmwasser
-- Berechnete durchschnittliche elektrische Leistung je Messintervall
-- COP-, Tages- und Intervallauswertungen
-- Messungen bearbeiten und einzeln löschen
-- JSON-Sicherung und Wiederherstellung
-- CSV-Import und -Export
+DATENSPEICHERUNG
+- Messwerte: IndexedDB im jeweiligen Browser/Gerät.
+- Tarife und Prognosekontrolle: lokaler Browser-Speicher.
+- Keine Cloud-Synchronisierung. iPhone, iPad und PC haben getrennte Datenbestände.
+- Für Gerätewechsel vollständige JSON-Sicherung verwenden. Der JSON-Export enthält Messwerte, Tarife und Prognosekontrolle.
+- CSV bleibt für Messwerte verfügbar; Tarife und Prognoseprotokoll werden nur im JSON-Backup gesichert.
 
-WICHTIG
-Die App synchronisiert ohne Cloud nicht automatisch zwischen iPhone, iPad und PC.
-Jedes Gerät besitzt seine eigene IndexedDB. Zum Übertragen JSON exportieren und
-auf dem anderen Gerät importieren. JSON-Wiederherstellung ersetzt die vorhandenen
-Messdaten auf dem Zielgerät.
-
-Die bisherigen vier kumulierten Wärmepumpenwerte bleiben in MWh.
-HT/NT werden in kWh und Leistungswerte in kW erfasst.
-Tageswerte bleiben modellbasierte Schätzungen, keine echten Tagesmessungen.
-Die berechnete Leistung ist der Durchschnitt über das Messintervall.
+WICHTIGE HINWEISE
+- Messintervalle beruhen auf tatsächlichen Zählerdifferenzen.
+- Tageswerte sind modellbasierte Verteilungen und keine täglichen Ablesungen.
+- Bei Tarifwechseln ohne Ablesung am Stichtag ist eine genaue Aufteilung von HT/NT nicht möglich; die App kennzeichnet die Kosten daher als Schätzung.
+- Die Effizienzbewertung ist eine lokale regelbasierte Auswertung, kein externer KI-Dienst.
