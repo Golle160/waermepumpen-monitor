@@ -8,7 +8,7 @@ Inhalt:
 - icons/icon-512.png
 
 UPDATE ÜBER GITHUB PAGES
-1. Vor dem Update in Version 4.0 unter Datenverwaltung eine vollständige JSON-Sicherung exportieren.
+1. Vor dem Update in Version 4.2 unter Datenverwaltung eine vollständige JSON-Sicherung exportieren.
 2. ZIP entpacken.
 3. Alle enthaltenen Dateien und den Ordner icons in das Stammverzeichnis des bestehenden GitHub-Pages-Repositories hochladen (Ordnerstruktur beibehalten).
 4. Commit/Änderungen speichern und die bisherige App-Adresse erneut öffnen.
@@ -35,3 +35,4 @@ WICHTIGE HINWEISE
 - Tageswerte sind modellbasierte Verteilungen und keine täglichen Ablesungen.
 - Bei Tarifwechseln ohne Ablesung am Stichtag ist eine genaue Aufteilung von HT/NT nicht möglich; die App kennzeichnet die Kosten daher als Schätzung.
 - Die Effizienzbewertung ist eine lokale regelbasierte Auswertung, kein externer KI-Dienst.
+\n\nVersion 4.2: Messzeitpunkte werden beim manuellen Speichern gegen Duplikate geprüft. CSV- und JSON-Importe überspringen bereits vorhandene Messzeitpunkte. Intervall-Differenzen sind farblich hervorgehoben: grün Wärmemengen, orange Stromverbrauch, rot negative Werte. Tageswerte sind ausdrücklich modellbasierte Verteilungen und keine zusätzlichen Messungen.\n
