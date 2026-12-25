@@ -1,6 +1,6 @@
 {
-  "name": "Wärmepumpen-Monitor",
-  "short_name": "WP Monitor",
+  "name": "Wärmepumpen-Monitor 4.4",
+  "short_name": "WP Monitor 4.4",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
