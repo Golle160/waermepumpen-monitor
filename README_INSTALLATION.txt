@@ -1,48 +1,39 @@
-WÄRMEPUMPEN-MONITOR 4.4 – INSTALLATION UND UPDATE
+WÄRMEPUMPEN-MONITOR 4.5
+=======================
 
-Inhalt:
-- index.html
-- manifest.webmanifest
-- sw.js
-- icons/icon-192.png
-- icons/icon-512.png
+Inhalt
+------
+- index.html: vollständige Web-App
+- manifest.webmanifest: PWA-Metadaten
+- sw.js: Offline-Cache (Cache-Version 4.5)
+- icons/: App-Symbole
 
-UPDATE ÜBER GITHUB PAGES
-1. Vor dem Update in der bisherigen Version unter Datenverwaltung eine vollständige JSON-Sicherung exportieren.
-2. ZIP entpacken.
-3. Alle enthaltenen Dateien und den Ordner icons in das Stammverzeichnis des bestehenden GitHub-Pages-Repositories hochladen (Ordnerstruktur beibehalten).
-4. Commit/Änderungen speichern und die bisherige App-Adresse erneut öffnen.
-5. Falls die alte Version angezeigt wird: Safari vollständig schließen und die App erneut öffnen; ggf. Website neu laden.
-6. Unter Datenverwaltung kontrollieren, ob Messwerte vorhanden sind. Die IndexedDB-Datenbank und ihre bisherigen Messwerte werden weiterverwendet.
-7. Anschließend eine neue JSON-Sicherung erstellen.
+Neu in Version 4.5
+------------------
+1. Optionale Temperaturfelder je Ablesung: Sole-Eintritt, Heizungs-Vorlauf, Heizungs-Rücklauf und Warmwasser-Solltemperatur. Die Außentemperatur bleibt wie bisher enthalten.
+2. Temperaturverlauf und COP/Außentemperatur-Darstellung. Die Diagramme verwenden ausschließlich tatsächlich gespeicherte Werte bzw. tatsächliche Intervall-COP-Werte.
+3. Ausführliche lokale, regelbasierte Analyse mit konkreten Hinweisen zu kurzen und langen Intervallen, auffälligem COP, Warmwasser-COP, negativen Zählerdifferenzen und HT/NT-Abgleich.
+4. Zusätzliche Temperaturfelder in Historie, JSON- und CSV-Export/Import.
+5. Versionsanzeige und Offline-Cache auf 4.5 aktualisiert.
 
-BISHERIGE FUNKTIONEN
-- Historische HT-/NT-Tarife mit Name, Gültig-ab/-bis, HT-/NT-Arbeitspreis und optionalem monatlichem Grundpreis.
-- Bei Tarifwechsel innerhalb eines Messintervalls wird der Verbrauch zeitanteilig geschätzt. Solche Kosten sind mit * gekennzeichnet. Für exakte Abrechnung am Tarifwechseltag zusätzlich ablesen.
-- Prognosekurve gestrichelt, Messwerte durchgezogen. Die Prognose ist eine einfache Fortschreibung der letzten bis zu fünf Intervalle und keine sichere Vorhersage.
-- Prognosekontrolle vergleicht gespeicherte COP-Prognosen mit späteren zeitnahen Messintervallen.
-- Lokale automatische Effizienzbewertung ausschließlich für die Wärmepumpe.
+Daten und Kompatibilität
+------------------------
+- Die IndexedDB-Datenbank und der Object Store bleiben unverändert (wp-monitor-db / readings). Ein Update ergänzt nur optionale Felder; bestehende Messwerte werden nicht gelöscht oder überschrieben.
+- Vor dem Update trotzdem eine vollständige JSON-Sicherung erstellen.
+- JSON-Import führt Datensätze anhand des Zeitstempels zusammen. Bestehende Datensätze werden nicht automatisch ersetzt.
+- Temperaturfelder sind optional. Fehlende Werte werden nicht geschätzt.
+- Alle Analysen laufen lokal im Browser. Es gibt keine Cloud-KI und keine Datenübertragung an einen KI-Dienst.
+- Die Tagesverteilung bleibt eine Modellschätzung, keine Tagesmessung.
+- Ein Intervall-COP ist keine Jahresarbeitszahl. Eine belastbare JAZ erfordert einen geeigneten vollständigen Jahreszeitraum und konsistente Zählergrenzen.
 
-DATENSPEICHERUNG
-- Messwerte: IndexedDB im jeweiligen Browser/Gerät.
-- Tarife und Prognosekontrolle: lokaler Browser-Speicher.
-- Keine Cloud-Synchronisierung. iPhone, iPad und PC haben getrennte Datenbestände.
-- Für Gerätewechsel vollständige JSON-Sicherung verwenden. Der JSON-Export enthält Messwerte, Tarife und Prognosekontrolle.
-- CSV bleibt für Messwerte verfügbar; Tarife und Prognoseprotokoll werden nur im JSON-Backup gesichert.
+Update auf GitHub Pages
+-----------------------
+1. Auf dem bisherigen Gerät in Version 4.4 eine JSON-Sicherung exportieren.
+2. ZIP entpacken und den Inhalt des Ordners waermepumpen_monitor_v4_5 in das bestehende GitHub-Repository hochladen; vorhandene Dateien ersetzen.
+3. Sicherstellen, dass index.html, sw.js, manifest.webmanifest und icons/ im Veröffentlichungs-Stammordner liegen.
+4. Auf iPhone/iPad die Website neu laden. Falls die alte Version angezeigt wird, Safari vollständig schließen und erneut öffnen; der neue Service Worker verwendet wp-monitor-v4-5.
+5. Nach dem Update kontrollieren, ob Messwerte vorhanden sind. Bei Bedarf JSON-Sicherung importieren. Nicht vorschnell lokale Websitedaten löschen.
 
-WICHTIGE HINWEISE
-- Messintervalle beruhen auf tatsächlichen Zählerdifferenzen.
-- Tageswerte sind modellbasierte Verteilungen und keine täglichen Ablesungen.
-- Bei Tarifwechseln ohne Ablesung am Stichtag ist eine genaue Aufteilung von HT/NT nicht möglich; die App kennzeichnet die Kosten daher als Schätzung.
-- Die Effizienzbewertung ist eine lokale regelbasierte Auswertung, kein externer KI-Dienst.
-\n\nVersion 4.2: Messzeitpunkte werden beim manuellen Speichern gegen Duplikate geprüft. CSV- und JSON-Importe überspringen bereits vorhandene Messzeitpunkte. Intervall-Differenzen sind farblich hervorgehoben: grün Wärmemengen, orange Stromverbrauch, rot negative Werte. Tageswerte sind ausdrücklich modellbasierte Verteilungen und keine zusätzlichen Messungen.\n
-
-Version 4.3: Dashboard zeigt kumulierte Wärme- und Strommengen einheitlich in kWh. COP seit Messbeginn wird separat vom COP des letzten Intervalls ausgewiesen. Diagramme besitzen Linienlegenden. Die Intervalltabelle kombiniert vorherige Ablesung, aktuelle Ablesung und Differenz.
-
-
-Version 4.4 – fachliche Verbesserungen:
-- COP seit erster gespeicherter Ablesung aus den Intervall-Differenzen (wärme- und stromgewichteter Quotient).
-- COP im Kalenderjahr separat.
-- Prognose auf 7-Tage-Verbrauch normiert; Intervalldauer wird berücksichtigt.
-- Datenqualitätsprüfung auf negative Zählerdifferenzen, lange Intervalle und auffällige COP-Werte.
-- Bestehende IndexedDB-Struktur und lokale Speicherung bleiben erhalten.
+Hinweis
+-------
+Die automatische Bewertung ist eine nachvollziehbare Plausibilitätsprüfung und keine Diagnose der Wärmepumpe. Sensorwerte müssen korrekt zugeordnet und zum selben Zeitpunkt abgelesen werden.
