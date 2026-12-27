@@ -5,10 +5,10 @@ Inhalt
 ------
 - index.html: vollständige Web-App
 - manifest.webmanifest: PWA-Metadaten
-- sw.js: Offline-Cache (Cache-Version 4.5)
+- sw.js: Offline-Cache (Cache-Version 4.6)
 - icons/: App-Symbole
 
-Neu in Version 4.5
+Neu in Version 4.6
 ------------------
 1. Optionale Temperaturfelder je Ablesung: Sole-Eintritt, Heizungs-Vorlauf, Heizungs-Rücklauf und Warmwasser-Solltemperatur. Die Außentemperatur bleibt wie bisher enthalten.
 2. Temperaturverlauf und COP/Außentemperatur-Darstellung. Die Diagramme verwenden ausschließlich tatsächlich gespeicherte Werte bzw. tatsächliche Intervall-COP-Werte.
@@ -37,3 +37,14 @@ Update auf GitHub Pages
 Hinweis
 -------
 Die automatische Bewertung ist eine nachvollziehbare Plausibilitätsprüfung und keine Diagnose der Wärmepumpe. Sensorwerte müssen korrekt zugeordnet und zum selben Zeitpunkt abgelesen werden.
+
+
+NEU IN VERSION 4.6 – GRUNDEINSTELLUNGEN
+- Heizkreis 1: Komforttemperatur, ECO-Temperatur, Minimaltemperatur (Aus oder °C), Heizkurvensteigung.
+- Warmwasser: Hysterese, Lernfunktion, Korrektur, Antilegionellenbehandlung.
+- Letzter Einstellungsstand wird bei neuen Ablesungen automatisch vorausgefüllt.
+- Änderungen werden mit Zeitstempel gespeichert; alte Stände bleiben in der Historie.
+- Einstellungen werden als Snapshot dem Messwert zugeordnet und in JSON/CSV berücksichtigt.
+- Die Auswertung weist Einstellungsänderungen und betroffene Messintervalle aus.
+- Der erste Ausgangsstand wird beim ersten Start aus den bereitgestellten Gerätefotos vorbelegt: 20 °C Komfort, 18 °C ECO, Minimaltemperatur Aus, Heizkurve 0,37, WW-Hysterese 3 K, Lernfunktion Aus, WW-Korrektur 3 °C, Antilegionellenbehandlung Aus.
+WICHTIG: Vor dem Update JSON-Backup exportieren. Die bestehende IndexedDB-Datenbank bleibt unter gleichem Namen und gleicher Version erhalten.
