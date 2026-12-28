@@ -1,11 +1,11 @@
 {
-  "name": "Wärmepumpen-Monitor 4.7",
-  "short_name": "WP Monitor 4.7",
+  "name": "Wärmepumpen-Monitor 4.8",
+  "short_name": "WP Monitor 4.8",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#126b55",
+  "background_color": "#edf1e9",
+  "theme_color": "#244b39",
   "icons": [
     {
       "src": "./icons/icon-192.png",
