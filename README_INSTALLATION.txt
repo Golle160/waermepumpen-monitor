@@ -1,4 +1,4 @@
-WÄRMEPUMPEN-MONITOR 4.9
+WÄRMEPUMPEN-MONITOR 4.10
 =======================
 
 Update von Version 4.7
@@ -11,7 +11,7 @@ Update von Version 4.7
 
 Daten bleiben lokal in IndexedDB. Datenbankname, Datenbankversion und Tabellenstruktur bleiben kompatibel mit Version 4.7. Bitte Safari-Websitedaten nicht löschen.
 
-NEU IN 4.9
+NEU IN 4.10
 ----------
 - Rückwirkende Zuordnung der vom Nutzer bestätigten, unveränderten Grundeinstellungen zu allen bisherigen Messdatensätzen, sofern dort noch kein Einstellungsstand gespeichert ist.
 - Der Ausgangsstand wird zeitlich auf die erste vorhandene Messung gelegt.
@@ -43,13 +43,20 @@ Vor dem Import eines Backups immer eine aktuelle JSON-Sicherung exportieren. JSO
 Technische Prüfung:
 JavaScript-Syntaxprüfung und ZIP-Integritätsprüfung werden vor Auslieferung durchgeführt. Ein vollständiger Gerätetest auf iPhone/iPad muss nach Installation erfolgen.
 
-GESTALTUNG IN 4.9
+GESTALTUNG IN 4.10
 ----------------
 - Neue Farbwelt nach den vorgegebenen Grünnuancen (Mint Cream, Seafoam, Celadon, Sage, Eucalyptus, Moss und Forest).
 - Nebliger Nadelwald als dezenter Header-Hintergrund.
 - Helle, kontrastreiche Karten und Eingabeflächen; dunkles Waldgrün für Navigation und Aktionen.
 - Bestehende Mess- und Analysefunktionen sowie IndexedDB-Struktur bleiben unverändert.
 
-THEME-AUSWAHL IN 4.9
+THEME-AUSWAHL IN 4.10
 -------------------
 Unter Darstellung kannst du zwischen Forest, Lavender und Ocean wechseln. Die Auswahl wird lokal im Browser gespeichert. Sie verändert ausschließlich die Darstellung, nicht die Messdaten oder Einstellungen. Die Theme-Auswahl bleibt auch nach einem Neustart erhalten.
+
+NEU IN VERSION 4.10
+-------------------
+- Einheitliche SVG-Icons in allen Navigationspunkten, Überschriften, Messwert-Kennzahlen und Eingabegruppen.
+- Icons verwenden currentColor und passen sich automatisch an Forest, Lavender und Ocean an.
+- Icons für Heizung, Warmwasser, Strom, COP, Temperaturen, Verlauf, Prognose und Datenverwaltung.
+- Die Bedienempfehlung bleibt bei maximal zwei Ablesungen pro Tag; es wird keine künstliche Begrenzung erzwungen.
