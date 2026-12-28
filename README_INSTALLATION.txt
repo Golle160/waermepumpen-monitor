@@ -1,8 +1,8 @@
-WÄRMEPUMPEN-MONITOR 4.11
+WÄRMEPUMPEN-MONITOR 4.12
 
 Update
 1. In der App eine JSON-Sicherung exportieren.
-2. ZIP entpacken und den INHALT des Ordners waermepumpen_monitor_v4_11 ins GitHub-Repository hochladen (Dateien ersetzen).
+2. ZIP entpacken und den INHALT des Ordners waermepumpen_monitor_v4_12 ins GitHub-Repository hochladen (Dateien ersetzen).
 3. Nach der Veröffentlichung die App neu laden, ggf. zweimal. Websitedaten nicht löschen.
 
 Korrekturen
@@ -14,3 +14,5 @@ Korrekturen
 - Einstellungen einer Ablesung sind beim Bearbeiten korrigierbar (der Verlauf bleibt unverändert)
 - CSV-Import liest deutsche Datumsangaben und meldet übersprungene Zeilen
 - Service Worker speichert nur erfolgreiche Antworten
+
+Neu: Dashboard mit 4 Kennzahlen und Hinweis, echte Zeitachse, Intervallwerte in kWh/Tag.
