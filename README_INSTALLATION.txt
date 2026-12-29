@@ -1,8 +1,8 @@
-WÄRMEPUMPEN-MONITOR 4.12
+WÄRMEPUMPEN-MONITOR 4.13
 
 Update
 1. In der App eine JSON-Sicherung exportieren.
-2. ZIP entpacken und den INHALT des Ordners waermepumpen_monitor_v4_12 ins GitHub-Repository hochladen (Dateien ersetzen).
+2. ZIP entpacken und den INHALT des Ordners waermepumpen_monitor_v4_13 ins GitHub-Repository hochladen (Dateien ersetzen).
 3. Nach der Veröffentlichung die App neu laden, ggf. zweimal. Websitedaten nicht löschen.
 
 Korrekturen
@@ -16,3 +16,4 @@ Korrekturen
 - Service Worker speichert nur erfolgreiche Antworten
 
 Neu: Dashboard mit 4 Kennzahlen und Hinweis, echte Zeitachse, Intervallwerte in kWh/Tag.
+Neu in 4.13: optionale Felder HK 1 Ist/Soll mit Heizkreis-Diagramm.
